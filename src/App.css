@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  height: 100%;
+  background: #000;
+  color: #fff;
+  font-family: 'Press Start 2P', sans-serif;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+}
+
+#bgSvg,
+#gameCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 2rem;
+  flex-direction: column;
+  z-index: 10;
+  text-shadow: 0 0 10px #ff00ff;
+}
+
+.ui-panel {
+  position: absolute;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 15px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(5px);
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.7);
+}
+
+.controls {
+  top: 15px;
+  left: 15px;
+}
+
+/* === HUD fijo y full-width === */
+.in-game-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px 0;
+  z-index: 1000;
+}
+
+.in-game-hud .hud-item {
+  flex: 1;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.in-game-hud div {
+  margin: 0 15px;
+  font-size: 0.9rem;
+}
+
+.combo-display {
+  color: #FF00FF;
+  font-weight: bold;
+  font-size: 1.2rem;
+  text-shadow: 0 0 10px #FF00FF;
+}
+
+.level-countdown {
+  color: #FF1D58;
+  font-weight: bold;
+  text-shadow: 0 0 8px #FF1D58;
+}
+
+/* Ajustes para los botones dentro del HUD */
+.in-game-hud .btn-custom {
+  margin-left: 20px;
+}
+
+.btn-custom {
+  background: transparent;
+  border: 1px solid #0ff;
+  color: #0ff;
+  padding: 5px 15px;
+  border-radius: 3px;
+  text-shadow: 0 0 8px #0ff;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 0.7rem;
+}
+
+.btn-custom:hover {
+  background: rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 15px #0ff;
+}
+
+.btn-custom-secondary {
+  border-color: #fff;
+  color: #fff;
+  text-shadow: 0 0 5px #fff;
+}
+
+.btn-custom-secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 0 15px #fff;
+}
+
+.select-custom {
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+  font-family: 'Press Start 2P', sans-serif;
+  font-size: 0.6rem;
+}
+
+.multiplier-active {
+  color: #FFD700;
+  font-weight: bold;
+  text-shadow: 0 0 8px #FFD700;
+}
+
+/* === Área de juego desplazada bajo el HUD === */
+.game-area {
+  position: absolute;
+  top: 50px;
+  left: 0;
+  width: 100%;
+  height: calc(100% - 50px);
+  overflow: hidden;
+}
